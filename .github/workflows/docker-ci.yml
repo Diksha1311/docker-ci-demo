@@ -1,9 +1,9 @@
-
 name: Docker CI with Push
 
 on:
   push:
-    branches: ["main"]
+    branches:
+      - main
 
 jobs:
   docker:
@@ -19,12 +19,12 @@ jobs:
       - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.diksha1311 }}
-          password: ${{ secrets.dckr_pat_91kl30BDCVADLGXSmNGnmOoAI0c }}
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Build and Push Docker Image
         uses: docker/build-push-action@v5
         with:
           context: .
           push: true
-          tags: ${{ secrets.diksha1311}}/CICD5:latest
+          tags: diksha1311/docker-ci-demo:latest
